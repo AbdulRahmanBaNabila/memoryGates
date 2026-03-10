@@ -1,0 +1,24 @@
+# =============================================================================
+#  Memory Gates — Student Model Configuration
+#  Llama-3-8B deployed on single RTX 4080 (16 GB VRAM) via 4-bit quantisation
+# =============================================================================
+
+role: student
+repo_id: meta-llama/Meta-Llama-3-8B
+
+quantisation:
+  enabled: true
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_compute_dtype: bfloat16
+  bnb_4bit_use_double_quant: true
+
+generation:
+  max_new_tokens: 512
+  do_sample: false
+  temperature: 1.0
+  top_p: 1.0
+
+hardware:
+  device_map: auto
+  torch_dtype: bfloat16

@@ -1,0 +1,24 @@
+# =============================================================================
+#  Memory Gates — HotpotQA / 2WikiMultihopQA Dataset Configuration
+# =============================================================================
+
+name: hotpotqa
+hf_repo_id: hotpot_qa
+hf_config: distractor
+local_path: data/raw/hotpotqa
+
+# Column mapping
+columns:
+  query:    question
+  answer:   answer
+  context:  context          # list of paragraphs treated as memory units
+
+# Preprocessing
+preprocessing:
+  max_context_paragraphs: 10
+  min_answer_length: 1
+
+# 2WikiMultihopQA variant (uses same loader with different hf_repo_id)
+two_wiki:
+  hf_repo_id: "voidful/2WikiMultihopQA"
+  local_path: data/raw/2wikimultihopqa

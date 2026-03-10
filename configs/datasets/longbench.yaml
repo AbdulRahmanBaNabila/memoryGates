@@ -1,0 +1,27 @@
+# =============================================================================
+#  Memory Gates — LongBench / ZeroSCROLLS Dataset Configuration
+# =============================================================================
+
+name: longbench
+hf_repo_id: THUDM/LongBench
+local_path: data/raw/longbench
+
+# Subsets relevant to memory selection evaluation
+subsets:
+  - hotpotqa
+  - 2wikimqa
+  - musique
+  - qasper
+
+# ZeroSCROLLS variant
+zeroscrolls:
+  hf_repo_id: tau/zero_scrolls
+  local_path: data/raw/zeroscrolls
+  subsets:
+    - qasper
+    - narrative_qa
+    - quality
+
+# Budget evaluation settings
+budget_eval:
+  truncation_levels: [256, 512, 1024, 2048, 4096]

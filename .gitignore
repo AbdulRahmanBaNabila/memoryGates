@@ -1,0 +1,74 @@
+# ──────────────────────────────────────────────
+#  Memory Gates — .gitignore
+# ──────────────────────────────────────────────
+
+# ── Python ──────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Virtual Environments / Conda ─────────────
+.env
+.venv
+env/
+venv/
+conda-env/
+
+# ── Heavy Artifacts (datasets & model weights) ──
+data/raw/
+data/processed/
+models/checkpoints/
+models/pretrained/
+experiments/results/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.gguf
+*.ggml
+*.h5
+*.hdf5
+
+# ── Jupyter ──────────────────────────────────
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# ── Logs & Caches ────────────────────────────
+logs/
+*.log
+wandb/
+mlruns/
+.cache/
+*.tmp
+
+# ── OS ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Secrets / API Keys ───────────────────────
+.env
+.env.*
+secrets.yaml
+secrets.yml
+
+# ── Data archives ────────────────────────────
+*.zip
+*.tar.gz
+*.tar.bz2
+*.7z

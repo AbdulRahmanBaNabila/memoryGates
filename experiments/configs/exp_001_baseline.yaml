@@ -1,0 +1,18 @@
+# =============================================================================
+#  Experiment 001 — MLP Gating Baseline
+#  No cross-attention, no utility supervision (ablation study)
+# =============================================================================
+
+# Inherits everything from configs/default.yaml; only overrides listed here.
+
+selector:
+  architecture: mlp            # simple MLP gating (no QuerySetAttention)
+
+training:
+  lambda1: 0.0                 # disable utility matching loss
+  lambda2: 0.01
+
+logging:
+  use_wandb: false
+  # Tag for grouping in W&B
+  experiment_name: exp_001_mlp_baseline

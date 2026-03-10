@@ -1,0 +1,28 @@
+# =============================================================================
+#  Memory Gates — Teacher Model Configuration
+#  GPT-4o (default) or Llama-3-70B (local) for utility label generation
+# =============================================================================
+
+role: teacher
+backend: api                   # "api" | "local"
+
+# ── API backend (GPT-4o) ─────────────────────────────────────────────────────
+api:
+  model: gpt-4o
+  temperature: 0.0             # deterministic for reproducible utility scores
+  max_tokens: 256
+  # API key read from OPENAI_API_KEY environment variable
+
+# ── Local backend (Llama-3-70B) ──────────────────────────────────────────────
+local:
+  repo_id: meta-llama/Meta-Llama-3-70B
+  device_map: auto
+  torch_dtype: bfloat16
+  max_new_tokens: 256
+  temperature: 0.0
+
+# ── Utility estimation settings ──────────────────────────────────────────────
+utility:
+  candidate_set_size: 10       # |C|: ablate only top-k candidates
+  candidate_strategy: similarity  # "similarity" | "recency" | "all"
+  temperature: 1.0             # τ_u for utility softmax normalisation

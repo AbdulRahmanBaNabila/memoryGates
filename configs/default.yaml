@@ -1,0 +1,69 @@
+# =============================================================================
+#  Memory Gates — Default Configuration
+#  Override any value in an experiment-level config or via CLI.
+# =============================================================================
+
+# ── Reproducibility ───────────────────────────────────────────────────────────
+seed: 42
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+paths:
+  data_raw:        data/raw
+  data_processed:  data/processed
+  models_pretrained: models/pretrained
+  checkpoints:     models/checkpoints
+  results:         experiments/results
+  logs:            logs
+
+# ── Student model ─────────────────────────────────────────────────────────────
+student:
+  repo_id:    meta-llama/Meta-Llama-3-8B
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: bfloat16
+  max_new_tokens: 512
+  device_map: auto
+
+# ── Teacher model ─────────────────────────────────────────────────────────────
+teacher:
+  backend: api                 # "api" | "local"
+  api_model: gpt-4o
+  local_repo_id: meta-llama/Meta-Llama-3-70B
+  temperature: 0.0             # deterministic for utility estimation
+
+# ── Selector architecture ─────────────────────────────────────────────────────
+selector:
+  embed_dim: 768               # d — embedding dimension
+  feature_dim: 32              # p — extra features dimension
+  num_attention_heads: 8
+  dropout: 0.1
+  architecture: attention      # "mlp" | "attention" | "shared_encoder"
+
+# ── Budget ────────────────────────────────────────────────────────────────────
+budget:
+  token_budget: 2048           # B — maximum context tokens passed to student
+  candidate_set_size: 10       # |C| — subset used for utility estimation
+
+# ── Training ──────────────────────────────────────────────────────────────────
+training:
+  epochs: 10
+  batch_size: 8
+  learning_rate: 1.0e-4
+  warmup_steps: 100
+  gradient_clip: 1.0
+  lambda1: 1.0                 # weight for Lgate (utility matching)
+  lambda2: 0.01                # weight for Lbudget (budget regularisation)
+  tau_gate: 1.0                # temperature for softmax(gate logits)
+  tau_util: 1.0                # temperature for utility normalisation
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+evaluation:
+  metrics: [exact_match, f1, token_budget_curve]
+  budget_levels: [256, 512, 1024, 2048, 4096]
+  distractor_densities: [0.0, 0.25, 0.5, 0.75]
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level: INFO
+  use_wandb: false
+  wandb_project: memory-gates
+  wandb_entity: null           # fill in your W&B entity
